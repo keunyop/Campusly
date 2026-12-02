@@ -1,0 +1,327 @@
+/* Shared colors and typography */
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #202a3b;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #dce2eb;
+}
+
+.topbar, main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+.topbar, nav, .feed-heading, .panel-heading, .byline, .tasks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar, .feed-heading, .panel-heading {
+  justify-content: space-between;
+}
+
+.topbar {
+  min-height: 70px;
+  flex-wrap: wrap;
+}
+
+.brand, .byline p, dl {
+  margin: 0;
+}
+
+.brand a {
+  color: #15294a;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 48px;
+  height: 32px;
+  vertical-align: middle;
+}
+
+nav {
+  gap: 4px;
+}
+
+nav a {
+  padding: 7px 13px;
+  border-radius: 7px;
+  color: #435269;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav .current, nav a:hover {
+  background: #eaf1ff;
+  color: #204eac;
+}
+
+a, summary {
+  color: #2458b4;
+  text-underline-offset: 3px;
+}
+
+main {
+  margin-top: 32px;
+  margin-bottom: 48px;
+}
+
+/* Campus Feed on the left, student planner on the right. */
+#home {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+h1, h2 {
+  margin: 0;
+  color: #16263f;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: 2.1rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.feed-heading {
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.planner-links {
+  display: none;
+}
+
+article, section, main > details {
+  margin: 16px 0 0;
+  padding: 22px;
+  border: 1px solid #dce2eb;
+  border-radius: 12px;
+  background: white;
+}
+
+aside section:first-child {
+  margin-top: 0;
+}
+
+.byline {
+  line-height: 1.25;
+  margin-bottom: 15px;
+}
+
+.avatar {
+  padding: 10px;
+  border-radius: 50%;
+  background: #dfeaff;
+  color: #274e98;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+#homework .avatar {
+  background: #e2f2e9;
+  color: #265c46;
+}
+
+#popcorn .avatar {
+  background: #fff0d4;
+  color: #794f12;
+}
+
+article p {
+  margin: 8px 0;
+}
+
+small, .reactions, caption, dd {
+  color: #526177;
+  font-size: 0.875rem;
+}
+
+.reactions {
+  margin: 16px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #e6eaf0;
+}
+
+.panel-heading a, summary {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tasks {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+aside .tasks {
+  margin-bottom: 0;
+}
+
+.tasks li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e6eaf0;
+  gap: 6px;
+}
+
+.tasks li:last-child {
+  border: 0;
+}
+
+.tasks small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+  accent-color: #285ab5;
+}
+
+.week-strip {
+  margin: 12px 0 16px;
+  background: #edf3fc;
+}
+
+.week-strip caption {
+  padding-bottom: 8px;
+  text-align: left;
+}
+
+.week-strip th, .week-strip td {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.week-strip th {
+  padding-top: 8px;
+  font-size: 0.875rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 12px;
+}
+
+dd:last-child {
+  margin-bottom: 0;
+}
+
+/* Full calendar and practice forms */
+.month {
+  overflow-x: auto;
+}
+
+.month table {
+  min-width: 48rem;
+}
+
+table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 9px;
+  border: 1px solid #dce2eb;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eaf0f9;
+}
+
+td ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+summary, button {
+  cursor: pointer;
+}
+
+input, button {
+  font: inherit;
+}
+
+.login {
+  max-width: 30rem;
+}
+
+.login input, details input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 22rem;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #8997aa;
+  border-radius: 6px;
+}
+
+button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #2458b4;
+  color: white;
+}
+
+/* Stack the planner below the feed when two columns would get cramped. */
+@media (max-width: 48rem) {
+  #home {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-links {
+    display: block;
+    margin: 8px 0 0;
+  }
+
+  .topbar {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 4px;
+  }
+
+  nav a {
+    padding: 7px 9px;
+  }
+
+  main {
+    margin-top: 20px;
+  }
+
+  article, section {
+    padding: 16px;
+  }
+}
