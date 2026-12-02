@@ -6,6 +6,7 @@
   <title>Home | Campusly</title>
   <link rel="icon" href="assets/campusly-logo.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="likes.js" defer></script>
 </head>
 <body>
   <header>
@@ -27,9 +28,9 @@
         <details id="post-directory">
           <summary>Find a post</summary>
           <ul>
-            <li><a href="#class-update">Alex Chen &middot; Class cancellation</a></li>
-            <li><a href="#homework">Sofia Kim &middot; Homework help</a></li>
-            <li><a href="#popcorn">Daniel Park &middot; Free popcorn</a></li>
+            <li><a href="class-update.html">Alex Chen &middot; Class cancellation</a></li>
+            <li><a href="homework.html">Sofia Kim &middot; Homework help</a></li>
+            <li><a href="popcorn.html">Daniel Park &middot; Free popcorn</a></li>
           </ul>
         </details>
       </div>
@@ -40,9 +41,14 @@
           <span class="avatar" aria-hidden="true">AC</span>
           <p><strong>Alex Chen</strong><br><small>2h ago &middot; Class</small></p>
         </div>
-        <h2>Hey! No class today!! 🎉</h2>
+        <h2><a class="post-link" href="class-update.html">Hey! No class today!! 🎉</a></h2>
         <p>Our professor just announced that today's class is cancelled. Enjoy the day off!</p>
-        <p class="reactions">24 likes &middot; 18 thumbs up</p>
+        <p class="reactions">
+          <button class="like-button" type="button" aria-label="Like Alex Chen's post" aria-pressed="false" aria-describedby="class-update-likes">
+            <span class="heart" aria-hidden="true">♡</span>
+            <span id="class-update-likes"><span class="like-count">24</span> likes</span>
+          </button>
+        </p>
       </article>
 
       <article id="homework">
@@ -50,9 +56,14 @@
           <span class="avatar" aria-hidden="true">SK</span>
           <p><strong>Sofia Kim</strong><br><small>4h ago &middot; Class</small></p>
         </div>
-        <h2>Did you finish homework?</h2>
+        <h2><a class="post-link" href="homework.html">Did you finish homework?</a></h2>
         <p>I'm still working on the problem set. Did anyone finish it already? Let me know if you need a study partner!</p>
-        <p class="reactions">7 likes &middot; 4 comments</p>
+        <p class="reactions">
+          <button class="like-button" type="button" aria-label="Like Sofia Kim's post" aria-pressed="false" aria-describedby="homework-likes">
+            <span class="heart" aria-hidden="true">♡</span>
+            <span id="homework-likes"><span class="like-count">7</span> likes</span>
+          </button>
+        </p>
       </article>
 
       <article id="popcorn">
@@ -60,9 +71,14 @@
           <span class="avatar" aria-hidden="true">DP</span>
           <p><strong>Daniel Park</strong><br><small>6h ago &middot; Campus</small></p>
         </div>
-        <h2>Free popcorn at student association!! 🍿</h2>
+        <h2><a class="post-link" href="popcorn.html">Free popcorn at student association!! 🍿</a></h2>
         <p>The student association is giving out free popcorn at the main building lobby right now! Come grab some!</p>
-        <p class="reactions">32 likes &middot; 15 claps</p>
+        <p class="reactions">
+          <button class="like-button" type="button" aria-label="Like Daniel Park's post" aria-pressed="false" aria-describedby="popcorn-likes">
+            <span class="heart" aria-hidden="true">♡</span>
+            <span id="popcorn-likes"><span class="like-count">32</span> likes</span>
+          </button>
+        </p>
       </article>
     </div>
 

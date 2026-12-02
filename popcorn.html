@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free popcorn at student association!! 🍿 | Campusly</title>
+  <link rel="icon" href="assets/campusly-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="likes.js" defer></script>
+  <script src="comments.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <p class="brand"><a href="index.html"><img src="assets/campusly-logo.png" width="60" height="40" alt=""> Campusly</a></p>
+      <nav aria-label="Main navigation">
+        <a href="index.html" class="current" aria-current="location">Home</a>
+        <a href="todo.html">To Do</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="login.html">Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-page">
+    <a href="index.html#popcorn">Back to Campus Feed</a>
+    <article id="popcorn">
+      <div class="byline">
+        <span class="avatar" aria-hidden="true">DP</span>
+        <p><strong>Daniel Park</strong><br><small>6h ago &middot; Campus</small></p>
+      </div>
+      <h1>Free popcorn at student association!! 🍿</h1>
+      <p>The student association is giving out free popcorn at the main building lobby right now! Come grab some!</p>
+      <p class="reactions">
+        <button class="like-button" type="button" aria-label="Like Daniel Park's post" aria-pressed="false" aria-describedby="popcorn-likes">
+          <span class="heart" aria-hidden="true">♡</span>
+          <span id="popcorn-likes"><span class="like-count">32</span> likes</span>
+        </button>
+      </p>
+    </article>
+
+    <section aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Comments (<span id="comment-count">0</span>)</h2>
+      <form id="comment-form">
+        <label for="comment">Add a comment</label>
+        <textarea id="comment" rows="3" required aria-describedby="comment-note"></textarea>
+        <small id="comment-note">Demo comments disappear when you refresh.</small>
+        <button type="submit">Post comment</button>
+      </form>
+      <p id="empty-comments">No comments yet.</p>
+      <ul class="comments" id="comment-list" aria-live="polite" aria-relevant="additions"></ul>
+    </section>
+  </main>
+</body>
+</html>
