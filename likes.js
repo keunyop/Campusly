@@ -1,4 +1,4 @@
-for (const button of document.querySelectorAll(".like-button")) {
+function initializeLike(button) {
   const key = "campusly.like." + button.closest("article").id;
   const heart = button.querySelector(".heart");
   const count = button.querySelector(".like-count");
@@ -36,3 +36,5 @@ for (const button of document.querySelectorAll(".like-button")) {
   window.addEventListener("storage", readLike);
   readLike();
 }
+
+document.querySelectorAll(".like-button").forEach(initializeLike);

@@ -7,11 +7,17 @@
   <link rel="icon" href="assets/campusly-logo.png">
   <link rel="stylesheet" href="styles.css">
   <script src="likes.js" defer></script>
+  <script src="feed.js" defer></script>
+  <script src="comments.js" defer></script>
 </head>
 <body>
   <header>
     <div class="topbar">
       <p class="brand"><a href="index.html"><img src="assets/campusly-logo.png" width="60" height="40" alt=""> Campusly</a></p>
+      <form class="site-search" role="search" action="index.html" method="get">
+        <input type="search" name="q" aria-label="Search campus posts" placeholder="Search posts" enterkeyhint="search">
+        <button type="submit" aria-label="Search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 6 6"></path></svg></button>
+      </form>
       <nav aria-label="Main navigation">
         <a href="index.html" class="current" aria-current="page">Home</a>
         <a href="todo.html">To Do</a>
@@ -23,18 +29,26 @@
 
   <main id="home">
     <div class="feed">
-      <div class="feed-heading">
-        <h1 id="feed">Campus Feed</h1>
-        <details id="post-directory">
-          <summary>Find a post</summary>
-          <ul>
-            <li><a href="class-update.html">Alex Chen &middot; Class cancellation</a></li>
-            <li><a href="homework.html">Sofia Kim &middot; Homework help</a></li>
-            <li><a href="popcorn.html">Daniel Park &middot; Free popcorn</a></li>
-          </ul>
-        </details>
-      </div>
+      <h1 id="feed">Campus Feed</h1>
       <p class="planner-links"><a href="#todo">To Do</a> &middot; <a href="#calendar">Calendar</a></p>
+
+      <button class="compose-trigger" id="open-composer" type="button" aria-haspopup="dialog" aria-controls="composer">Write a campus post…</button>
+      <dialog id="composer" aria-labelledby="composer-title">
+        <form id="post-form">
+          <h2 id="composer-title">Write a post</h2>
+          <label for="post-title">Title</label>
+          <input id="post-title" required maxlength="120" autofocus>
+          <label for="post-body">Post</label>
+          <textarea id="post-body" rows="5" required maxlength="5000"></textarea>
+          <p id="post-error" role="alert" hidden></p>
+          <div class="composer-actions">
+            <button id="cancel-post" type="button">Cancel</button>
+            <button type="submit">Post</button>
+          </div>
+        </form>
+      </dialog>
+      <p id="search-results" hidden><span></span> <a href="index.html">Clear search</a></p>
+      <div id="saved-posts"></div>
 
       <article id="class-update">
         <div class="byline">
@@ -42,7 +56,7 @@
           <p><strong>Alex Chen</strong><br><small>2h ago &middot; Class</small></p>
         </div>
         <h2><a class="post-link" href="class-update.html">Hey! No class today!! 🎉</a></h2>
-        <p>Our professor just announced that today's class is cancelled. Enjoy the day off!</p>
+        <p class="post-body">Our professor just announced that today's class is cancelled. Enjoy the day off!</p>
         <p class="reactions">
           <button class="like-button" type="button" aria-label="Like Alex Chen's post" aria-pressed="false" aria-describedby="class-update-likes">
             <span class="heart" aria-hidden="true">♡</span>
@@ -57,7 +71,7 @@
           <p><strong>Sofia Kim</strong><br><small>4h ago &middot; Class</small></p>
         </div>
         <h2><a class="post-link" href="homework.html">Did you finish homework?</a></h2>
-        <p>I'm still working on the problem set. Did anyone finish it already? Let me know if you need a study partner!</p>
+        <p class="post-body">I'm still working on the problem set. Did anyone finish it already? Let me know if you need a study partner!</p>
         <p class="reactions">
           <button class="like-button" type="button" aria-label="Like Sofia Kim's post" aria-pressed="false" aria-describedby="homework-likes">
             <span class="heart" aria-hidden="true">♡</span>
@@ -72,7 +86,7 @@
           <p><strong>Daniel Park</strong><br><small>6h ago &middot; Campus</small></p>
         </div>
         <h2><a class="post-link" href="popcorn.html">Free popcorn at student association!! 🍿</a></h2>
-        <p>The student association is giving out free popcorn at the main building lobby right now! Come grab some!</p>
+        <p class="post-body">The student association is giving out free popcorn at the main building lobby right now! Come grab some!</p>
         <p class="reactions">
           <button class="like-button" type="button" aria-label="Like Daniel Park's post" aria-pressed="false" aria-describedby="popcorn-likes">
             <span class="heart" aria-hidden="true">♡</span>

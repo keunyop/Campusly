@@ -19,19 +19,52 @@ header {
   padding: 0 4%;
 }
 
-.topbar, nav, .feed-heading, .panel-heading, .byline, .tasks li {
+.topbar, nav, .panel-heading, .byline, .tasks li {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.topbar, .feed-heading, .panel-heading {
+.panel-heading {
   justify-content: space-between;
 }
 
 .topbar {
   min-height: 70px;
   flex-wrap: wrap;
+}
+
+.topbar nav {
+  margin-left: auto;
+}
+
+.site-search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 8rem;
+  min-width: 0;
+  max-width: 19rem;
+  background: #f5f7fb;
+  border: 1px solid #cdd6e2;
+  border-radius: 8px;
+}
+
+.site-search input, .site-search button {
+  background: transparent;
+  border: 0;
+  color: #435269;
+}
+
+.site-search input {
+  min-width: 0;
+  width: 100%;
+  padding: 7px 0 7px 10px;
+}
+
+.site-search button {
+  display: grid;
+  place-items: center;
+  padding: 8px;
 }
 
 .brand, .byline p, dl {
@@ -102,9 +135,76 @@ h2 {
   font-size: 1.35rem;
 }
 
-.feed-heading {
-  align-items: baseline;
-  flex-wrap: wrap;
+.feed {
+  min-width: 0;
+}
+
+.compose-trigger {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 16px;
+  border: 1px solid #cdd6e2;
+  border-radius: 10px;
+  background: white;
+  color: #526177;
+  text-align: left;
+}
+
+.compose-trigger:hover {
+  border-color: #2458b4;
+}
+
+#composer {
+  box-sizing: border-box;
+  width: 30rem;
+  max-width: 92%;
+  padding: 24px;
+  border: 1px solid #dce2eb;
+  border-radius: 12px;
+  color: inherit;
+}
+
+#composer::backdrop {
+  background: rgb(22 38 63 / 45%);
+}
+
+#composer label {
+  display: block;
+  margin: 14px 0 4px;
+  font-weight: 600;
+}
+
+#composer input, #composer textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #8997aa;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#composer textarea {
+  resize: vertical;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#cancel-post {
+  background: #edf1f7;
+  color: #354663;
+}
+
+.post-body {
+  white-space: pre-wrap;
+}
+
+.feed article, .post-page article, #search-results {
+  overflow-wrap: anywhere;
 }
 
 .planner-links {
@@ -322,7 +422,7 @@ button {
   outline: 2px solid #2458b4;
 }
 
-.like-button {
+.like-button, .comment-toggle {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -347,25 +447,49 @@ button {
   max-width: 46rem;
 }
 
-#comment-form {
-  margin-top: 16px;
+.comment-toggle:hover, .comment-toggle[aria-expanded="true"] {
+  background: #eaf1ff;
+  color: #204eac;
 }
 
-#comment-form textarea {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  margin: 6px 0;
-  padding: 10px;
-  border: 1px solid #8997aa;
-  border-radius: 6px;
-  resize: vertical;
-  font: inherit;
+.inline-thread {
+  position: relative;
+  z-index: 1;
 }
 
-#comment-form button {
-  display: block;
-  margin-top: 10px;
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 2px 4px 2px 12px;
+  border: 1px solid #b3bfce;
+  border-radius: 8px;
+}
+
+.comment-form:focus-within {
+  border-color: #2458b4;
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+}
+
+.comment-form button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #2458b4;
+  background: transparent;
+}
+
+.comment-form button:hover {
+  background: #eaf1ff;
 }
 
 .comments {
@@ -405,6 +529,10 @@ button {
 
   nav a {
     padding: 7px 9px;
+  }
+
+  .topbar nav {
+    margin-left: 0;
   }
 
   main {
