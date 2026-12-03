@@ -6,6 +6,7 @@
   <title>Campusly | Calendar Week</title>
   <link rel="icon" href="assets/campusly-logo.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="calendar.js" defer></script>
 </head>
 <body>
   <header>
@@ -24,28 +25,26 @@
     </div>
   </header>
   <main>
-    <h1>Calendar</h1>
     <p class="shortcuts"><a href="calendar.html">Month</a> &middot; <a href="calendar-week.html" aria-current="page"><b>Week</b></a></p>
-    <h2>November 9–15, 2026</h2>
+    <h1>November 9–15, 2026</h1>
     <table aria-label="November 9–15, 2026">
       <thead><tr><th scope="col">Day</th><th scope="col">Events and deadlines</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Mon, Nov 9</th><td><ul><li>Study Group</li><li>Math Practice</li><li>Club Meeting</li></ul></td></tr>
-        <tr><th scope="row">Tue, Nov 10</th><td><ul><li>Library Workshop</li><li>Read Essay Draft</li></ul></td></tr>
-        <tr><th scope="row">Wed, Nov 11</th><td><ul><li>M7 Assignment</li><li>Project Check-in</li><li>Review Lecture Notes</li></ul></td></tr>
-        <tr><th scope="row">Thu, Nov 12</th><td><ul><li>Project Meeting</li><li>Prepare Slides</li></ul></td></tr>
-        <tr><th scope="row">Fri, Nov 13</th><td><ul><li>Guest Lecture</li><li>Quiz Review</li></ul></td></tr>
-        <tr><th scope="row">Sat, Nov 14</th><td><ul><li>Club Event Prep</li><li>Read Chapter 5</li></ul></td></tr>
-        <tr><th scope="row">Sun, Nov 15</th><td><ul><li>Homework 4 Due</li><li>Weekly Planning</li></ul></td></tr>
+        <tr><th scope="row">Mon, Nov 9</th><td data-date="2026-11-09"><ul><li>Study Group</li><li>Math Practice</li><li>Club Meeting</li></ul></td></tr>
+        <tr><th scope="row">Tue, Nov 10</th><td data-date="2026-11-10"><ul><li>Library Workshop</li><li>Read Essay Draft</li></ul></td></tr>
+        <tr><th scope="row">Wed, Nov 11</th><td data-date="2026-11-11"><ul><li>M7 Assignment</li><li>Project Check-in</li><li>Review Lecture Notes</li></ul></td></tr>
+        <tr><th scope="row">Thu, Nov 12</th><td data-date="2026-11-12"><ul><li>Project Meeting</li><li>Prepare Slides</li></ul></td></tr>
+        <tr><th scope="row">Fri, Nov 13</th><td data-date="2026-11-13"><ul><li>Guest Lecture</li><li>Quiz Review</li></ul></td></tr>
+        <tr><th scope="row">Sat, Nov 14</th><td data-date="2026-11-14"><ul><li>Club Event Prep</li><li>Read Chapter 5</li></ul></td></tr>
+        <tr><th scope="row">Sun, Nov 15</th><td data-date="2026-11-15"><ul><li>Homework 4 Due</li><li>Weekly Planning</li></ul></td></tr>
       </tbody>
     </table>
     <details>
       <summary>Add Event</summary>
-      <p>Practice entering an event. Changes are not saved in this sample calendar.</p>
-      <form>
-        <p><label for="event-title">Title</label><br><input id="event-title" type="text"></p>
-        <p><label for="event-date">Date</label><br><input id="event-date" type="date"></p>
-        <button type="reset">Clear draft</button>
+      <form id="event-form">
+        <p><label for="event-title">Title</label><br><input id="event-title" type="text" required></p>
+        <p><label for="event-date">Date</label><br><input id="event-date" type="date" min="2026-11-09" max="2026-11-15" required></p>
+        <button type="submit">Add</button>
       </form>
     </details>
   </main>

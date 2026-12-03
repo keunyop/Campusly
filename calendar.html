@@ -6,6 +6,7 @@
   <title>Campusly | Calendar</title>
   <link rel="icon" href="assets/campusly-logo.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="calendar.js" defer></script>
 </head>
 <body>
   <header>
@@ -24,39 +25,37 @@
     </div>
   </header>
   <main>
-    <h1>Calendar</h1>
     <p class="shortcuts"><a href="calendar.html" aria-current="page"><b>Month</b></a> &middot; <a href="calendar-week.html">Week</a></p>
-    <h2>November 2026</h2>
+    <h1>November 2026</h1>
     <div class="month" role="region" aria-label="Monthly calendar, scroll horizontally on small screens" tabindex="0">
       <table aria-label="November 2026">
         <thead>
         <tr><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr>
         </thead>
         <tbody>
-        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
-        <tr><td>2<br>Club Meeting</td><td>3<br>BI Midterm</td><td>4</td><td>5<br>HTML Interface Due</td><td>6<br>Career Fair</td><td>7</td><td>8</td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td data-date="2026-11-01">1</td></tr>
+        <tr><td data-date="2026-11-02">2<br>Club Meeting</td><td data-date="2026-11-03">3<br>BI Midterm</td><td data-date="2026-11-04">4</td><td data-date="2026-11-05">5<br>HTML Interface Due</td><td data-date="2026-11-06">6<br>Career Fair</td><td data-date="2026-11-07">7</td><td data-date="2026-11-08">8</td></tr>
         <tr>
-        <td>9<ul><li>Study Group</li><li>Math Practice</li><li>Club Meeting</li></ul></td>
-        <td>10<ul><li>Library Workshop</li><li>Read Essay Draft</li></ul></td>
-        <td>11<ul><li>M7 Assignment</li><li>Project Check-in</li><li>Review Lecture Notes</li></ul></td>
-        <td>12<ul><li>Project Meeting</li><li>Prepare Slides</li></ul></td>
-        <td>13<ul><li>Guest Lecture</li><li>Quiz Review</li></ul></td>
-        <td>14<ul><li>Club Event Prep</li><li>Read Chapter 5</li></ul></td>
-        <td>15<ul><li>Homework 4 Due</li><li>Weekly Planning</li></ul></td>
+        <td data-date="2026-11-09">9<ul><li>Study Group</li><li>Math Practice</li><li>Club Meeting</li></ul></td>
+        <td data-date="2026-11-10">10<ul><li>Library Workshop</li><li>Read Essay Draft</li></ul></td>
+        <td data-date="2026-11-11">11<ul><li>M7 Assignment</li><li>Project Check-in</li><li>Review Lecture Notes</li></ul></td>
+        <td data-date="2026-11-12">12<ul><li>Project Meeting</li><li>Prepare Slides</li></ul></td>
+        <td data-date="2026-11-13">13<ul><li>Guest Lecture</li><li>Quiz Review</li></ul></td>
+        <td data-date="2026-11-14">14<ul><li>Club Event Prep</li><li>Read Chapter 5</li></ul></td>
+        <td data-date="2026-11-15">15<ul><li>Homework 4 Due</li><li>Weekly Planning</li></ul></td>
         </tr>
-        <tr><td>16</td><td>17<br>Resume Workshop</td><td>18</td><td>19</td><td>20<br>AI Assignment Due</td><td>21</td><td>22</td></tr>
-        <tr><td>23</td><td>24<br>Team Presentation</td><td>25</td><td>26<br>Accounting Assignment Due</td><td>27<br>Volunteer Day</td><td>28</td><td>29</td></tr>
-        <tr><td>30<br>Exam Prep</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td data-date="2026-11-16">16</td><td data-date="2026-11-17">17<br>Resume Workshop</td><td data-date="2026-11-18">18</td><td data-date="2026-11-19">19</td><td data-date="2026-11-20">20<br>AI Assignment Due</td><td data-date="2026-11-21">21</td><td data-date="2026-11-22">22</td></tr>
+        <tr><td data-date="2026-11-23">23</td><td data-date="2026-11-24">24<br>Team Presentation</td><td data-date="2026-11-25">25</td><td data-date="2026-11-26">26<br>Accounting Assignment Due</td><td data-date="2026-11-27">27<br>Volunteer Day</td><td data-date="2026-11-28">28</td><td data-date="2026-11-29">29</td></tr>
+        <tr><td data-date="2026-11-30">30<br>Exam Prep</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
         </tbody>
       </table>
     </div>
     <details>
       <summary>Add Event</summary>
-      <p>Practice entering an event. Changes are not saved in this sample calendar.</p>
-      <form>
-        <p><label for="event-title">Title</label><br><input id="event-title" type="text"></p>
-        <p><label for="event-date">Date</label><br><input id="event-date" type="date"></p>
-        <button type="reset">Clear draft</button>
+      <form id="event-form">
+        <p><label for="event-title">Title</label><br><input id="event-title" type="text" required></p>
+        <p><label for="event-date">Date</label><br><input id="event-date" type="date" min="2026-11-01" max="2026-11-30" required></p>
+        <button type="submit">Add</button>
       </form>
     </details>
   </main>

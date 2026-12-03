@@ -140,8 +140,8 @@ h2 {
 }
 
 .compose-trigger {
+  display: block;
   width: 100%;
-  margin-top: 16px;
   padding: 13px 16px;
   border: 1px solid #cdd6e2;
   border-radius: 10px;
@@ -518,7 +518,7 @@ button {
 
   .planner-links {
     display: block;
-    margin: 8px 0 0;
+    margin: 8px 0 16px;
   }
 
   .topbar {
